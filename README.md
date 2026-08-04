@@ -1,15 +1,15 @@
 # gltf_omm_baker
 
-Console tool that bakes **opacity micromaps** for glTF files and stores them using the
-[`EXT_mesh_opacity_micromap`](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Vendor/EXT_mesh_opacity_micromap)
+Console tool that bakes **opacity micromaps** (OMM) for glTF files and stores them using the proposed
+[`EXT_mesh_opacity_micromap`](https://github.com/KhronosGroup/glTF/pull/2623)
 extension.
 
 For every triangle primitive whose material uses `alphaMode` **MASK** or **BLEND** with a
 baseColor texture, the tool classifies the alpha content of each (subdivided) triangle into
 opaque / transparent / unknown micro-triangle states and writes the packed micromap data,
 triangle records, usage histograms and per-triangle micromap indices into the glTF.
-The on-disk data is layout-compatible with the build inputs of Vulkan `VK_KHR_opacity_micromap`
-and DirectX 12 opacity micromaps.
+The on-disk data is layout-compatible with the build inputs of [Vulkan VK_KHR_opacity_micromap](https://docs.vulkan.org/refpages/latest/refpages/source/VK_KHR_opacity_micromap.html)
+and [DirectX 12 opacity micromaps](https://microsoft.github.io/DirectX-Specs/d3d/Raytracing.html#opacity-micromaps).
 
 ## Features
 
@@ -24,12 +24,22 @@ and DirectX 12 opacity micromaps.
   parallel bake jobs and freed as soon as their last job finishes.
 - **Two bake backends**:
   - [NVIDIA OMM SDK](https://github.com/NVIDIA-RTX/OMM) CPU baker (default,
-    fetched automatically at configure time)
+    fetched automatically at CMAKE configure time)
   - meshoptimizer's experimental opacity micromap generator
     (`meshopt_opacityMap*`, always available)
 - **Textures**: KTX1/KTX2 (incl. Zstd supercompression) via nvpro_core2's nv_ktx,
   DDS (DX9/DX10 headers) via nv_dds, BC1/2/3/7 block formats via bcdec,
   PNG/JPG/TGA/BMP via stb_image.
+  
+## Supported Applications
+
+We recommend the use of [vk_gltf_renderer](https://github.com/nvpro-samples/vk_gltf_renderer) to test the generated
+content.
+
+![image that shows two trees one with lots of any-hit shader invocations in yellow, the other with reduced any-hit shaders due to OMM use](docs/result_anyhit_shader.jpg)
+
+In this image, the use of the any-hit shader is visualized through yellow surfaces. The left tree shows a drastic reduction in any-hit shader invocations as a result of using OMMs.
+
 
 ## Building
 
@@ -93,6 +103,7 @@ gltf_omm_baker scene.gltf -o scene_omm.gltf --stats
   non-0.5 cutoffs by remapping the alpha plane; the OMM SDK backend is authoritative.
 - The extension is added to `extensionsUsed` only (not `extensionsRequired`) — consumers
   without micromap support can fall back to regular alpha testing.
+- The code for this project was mostly generated through AI coding tools.
 
 ## License
 
