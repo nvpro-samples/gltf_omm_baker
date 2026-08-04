@@ -25,7 +25,7 @@ and [DirectX 12 opacity micromaps](https://microsoft.github.io/DirectX-Specs/d3d
 - **Two bake backends**:
   - [NVIDIA OMM SDK](https://github.com/NVIDIA-RTX/OMM) CPU baker (default,
     fetched automatically at CMAKE configure time)
-  - meshoptimizer's experimental opacity micromap generator
+  - [meshoptimizer's](https://meshoptimizer.org/#opacity-micromaps) experimental opacity micromap generator
     (`meshopt_opacityMap*`, always available)
 - **Textures**: KTX1/KTX2 (incl. Zstd supercompression) via nvpro_core2's nv_ktx,
   DDS (DX9/DX10 headers) via nv_dds, BC1/2/3/7 block formats via bcdec,
