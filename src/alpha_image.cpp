@@ -156,7 +156,7 @@ static bool extractAlphaFromVkFormat(VkFormat format, const uint8_t* src, const 
 static bool decodeAlphaFromKtx(const uint8_t* fileData, size_t fileSize, const char* name, AlphaImage& out)
 {
   // nv_ktx reads both KTX1 (GL formats auto-converted to VkFormat) and KTX2
-  nv_ktx::KTXImage     ktx;
+  nv_ktx::Image        ktx;
   nv_ktx::ReadSettings settings;
   settings.mips = false;  // only need the base mip
 
@@ -167,8 +167,8 @@ static bool decodeAlphaFromKtx(const uint8_t* fileData, size_t fileSize, const c
     return false;
   }
 
-  out.width  = ktx.mip_0_width;
-  out.height = std::max(ktx.mip_0_height, 1u);
+  out.width  = ktx.mip0Width;
+  out.height = std::max(ktx.mip0Height, 1u);
 
   const std::vector<char>& mip0 = ktx.subresource(0, 0, 0);
   return extractAlphaFromVkFormat(ktx.format, (const uint8_t*)mip0.data(), name, out);
