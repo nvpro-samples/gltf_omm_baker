@@ -120,22 +120,25 @@ public:
 
     ommCpuBakeInputDesc input = ommCpuBakeInputDescDefault();
 
-    input.bakeFlags                 = ommCpuBakeFlags_Force32BitIndices;
-    input.texture                   = texture;
+    input.bakeFlags                         = ommCpuBakeFlags_Force32BitIndices;
+    input.texture                           = texture;
     input.runtimeSamplerDesc.addressingMode = addressModeFromGL(job.wrapS);
     input.runtimeSamplerDesc.filter = job.filterNearest ? ommTextureFilterMode_Nearest : ommTextureFilterMode_Linear;
     input.runtimeSamplerDesc.borderAlpha = 0.0f;
-    input.alphaMode                 = job.alphaMode == cgltf_alpha_mode_blend ? ommAlphaMode_Blend : ommAlphaMode_Test;
-    input.texCoordFormat            = ommTexCoordFormat_UV32_FLOAT;
-    input.texCoords                 = uvs.data();
-    input.texCoordStrideInBytes     = 2 * sizeof(float);
-    input.indexFormat               = ommIndexFormat_UINT_32;
-    input.indexBuffer               = indices.data();
-    input.indexCount                = uint32_t(indices.size());
-    input.alphaCutoff               = job.alphaCutoff;
-    input.format                    = job.format == 2 ? ommFormat_OC1_2_State : ommFormat_OC1_4_State;
-    input.maxSubdivisionLevel       = uint8_t(config.maxSubdivLevel);
-    input.dynamicSubdivisionScale   = config.subdivScale;
+    input.alphaMode               = job.alphaMode == cgltf_alpha_mode_blend ? ommAlphaMode_Blend : ommAlphaMode_Test;
+    input.texCoordFormat          = ommTexCoordFormat_UV32_FLOAT;
+    input.texCoords               = uvs.data();
+    input.texCoordStrideInBytes   = 2 * sizeof(float);
+    input.indexFormat             = ommIndexFormat_UINT_32;
+    input.indexBuffer             = indices.data();
+    input.indexCount              = uint32_t(indices.size());
+    input.alphaCutoff             = job.alphaCutoff;
+    input.format                  = job.format == 2 ? ommFormat_OC1_2_State : ommFormat_OC1_4_State;
+    input.unknownStatePromotion   = config.unknownStatePromotion == "opaque" ? ommUnknownStatePromotion_ForceOpaque :
+                                    config.unknownStatePromotion == "transparent" ? ommUnknownStatePromotion_ForceTransparent :
+                                                                                    ommUnknownStatePromotion_Nearest;
+    input.maxSubdivisionLevel     = uint8_t(config.maxSubdivLevel);
+    input.dynamicSubdivisionScale = config.subdivScale;
 
     ommCpuBakeResult bakeResult = 0;
     ommResult        result     = ommCpuBake(m_baker, &input, &bakeResult);

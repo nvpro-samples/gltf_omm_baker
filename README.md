@@ -79,6 +79,7 @@ gltf_omm_baker <input.gltf|glb> [options]
   --subdivscale <f>       approx. microtriangle size in texels (default 2.0)
   --threads <n>           worker threads, 0 = hardware concurrency (default)
   --backend <b>           auto | omm | fallback (default auto)
+  --unknownstatepromotion <mode>  OMM SDK: nearest | opaque | transparent (default nearest)
   --force                 rebake primitives that already carry the extension
   --stats                 verbose per-job statistics
 ```
@@ -86,6 +87,12 @@ gltf_omm_baker <input.gltf|glb> [options]
 The tool writes `<output>.gltf/.glb` plus `<output>.omm.bin` next to it. Relative
 buffer/texture URIs are preserved, so the output should be written to the same directory
 as the input (or the referenced files must be reachable from the output location).
+
+OMM SDK mixed-state promotion defaults to `nearest`: coverage determines whether a
+mixed microtriangle becomes unknown opaque or unknown transparent in 4-state mode
+(2 bits per microtriangle). Use `--unknownstatepromotion opaque` or `transparent`
+to force that choice. In 2-state mode, these choices produce opaque or transparent
+states directly. The fallback backend ignores this option.
 
 Example:
 

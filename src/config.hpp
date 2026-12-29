@@ -39,6 +39,9 @@ struct BakeConfig
   // "auto" (omm if compiled in, else fallback), "omm", "fallback"
   std::string backend = "auto";
 
+  // OMM SDK mixed-state promotion: nearest, opaque, or transparent
+  std::string unknownStatePromotion = "nearest";
+
   // rebake primitives that already carry EXT_mesh_opacity_micromap
   bool force = false;
 
